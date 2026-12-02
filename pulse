@@ -66,7 +66,7 @@ function FovSettings.formatSize(environment, value)
 	local numeric = environment.tonumber(value)
 
 	if numeric and numeric >= 1500 then
-		return "в€ћ"
+		return "„"
 	end
 
 	numeric = environment.tonumber(value) or 0
@@ -3001,7 +3001,7 @@ function Movement.installWallHop(context)
 		Settings = function()
 			context.section:Dropdown({Text = "Hop Mode", Options = {{code = "Press", label = "Press"}, {code = "Hold", label = "Hold"}},
 				Default = "Press", Callback = function(value) if value == "Press" or value == "Hold" then state.mode = value end end})
-			context.section:Slider({Text = "Flick Angle", Min = 30, Max = 180, Default = 90, Decimals = 0, Suffix = "В°",
+			context.section:Slider({Text = "Flick Angle", Min = 30, Max = 180, Default = 90, Decimals = 0, Suffix = "°",
 				Callback = function(value) state.angle = tonumber(value) or 90 end})
 			context.section:Toggle({Text = "Camera Flick", Default = false, Callback = function(value) state.camFlick = not not value end})
 		end})
@@ -6892,7 +6892,7 @@ function TradeValues.tradePanel(state, container, give, get, knownGive, countGiv
 	local kind, difference = TradeValues.verdict(give, get)
 	local result = ({win = texts[3], loss = texts[4], even = texts[5]})[kind]
 	local function countLabel(count, known)
-		return tostring(count) .. " " .. texts[6] .. (count > known and " В· " .. (count - known) .. " " .. texts[7] or "")
+		return tostring(count) .. " " .. texts[6] .. (count > known and " · " .. (count - known) .. " " .. texts[7] or "")
 	end
 	local scale, sideWidth = height / 120, width * 0.36
 	local function place(name, x, y, w, h, size, text)
@@ -6920,7 +6920,7 @@ function TradeValues.tradePanel(state, container, give, get, knownGive, countGiv
 	verdict.Visible = countGive + countGet > 0
 	verdict.TextColor3 = kind == "win" and env.Color3.fromRGB(40, 196, 104) or kind == "loss" and env.Color3.fromRGB(226, 46, 58) or env.Color3.new(1, 1, 1)
 	local age = math.max(0, os.time() - state.t)
-	local source = state.t > 0 and "supremevalues В· " .. (age < 3600 and math.floor(age / 60) .. " " .. texts[9] or math.floor(age / 3600) .. " " .. texts[10]) or ""
+	local source = state.t > 0 and "supremevalues · " .. (age < 3600 and math.floor(age / 60) .. " " .. texts[9] or math.floor(age / 3600) .. " " .. texts[10]) or ""
 	place("Src", width - sideWidth, 108 * scale, sideWidth, 12 * scale, 11 * scale, source)
 	place("Inv", 0, 108 * scale, sideWidth, 12 * scale, 11 * scale, inventory > 0 and texts[8] .. " " .. TradeValues.format(inventory) or "")
 	panel.Visible = true
@@ -6972,8 +6972,8 @@ function TradeValues.scanInventory(state)
 	local language = state.context.configuration.ui and state.context.configuration.ui.lang or "en"
 	local labels = ({ru = {"ИНВЕНТАРЬ", "оружие", "питомцы"}, uk = {"ІНВЕНТАР", "зброя", "улюбленці"}})[language]
 		or {"INVENTORY", "weapons", "pets"}
-	badge.Text, badge.TextSize, badge.Visible = " " .. labels[1] .. "  " .. TradeValues.format(total) .. "   В·   " .. labels[2] .. " "
-		.. TradeValues.format(weaponTotal) .. "   В·   " .. labels[3] .. " " .. TradeValues.format(petTotal), 15, true
+	badge.Text, badge.TextSize, badge.Visible = " " .. labels[1] .. "  " .. TradeValues.format(total) .. "   ·   " .. labels[2] .. " "
+		.. TradeValues.format(weaponTotal) .. "   ·   " .. labels[3] .. " " .. TradeValues.format(petTotal), 15, true
 end
 
 function TradeValues.statusText(state)
@@ -6984,7 +6984,7 @@ function TradeValues.statusText(state)
 	if state.status ~= "ok" then return texts[1] .. ": " .. (state.status == "fail" and not state.busy and texts[3] or texts[2]) end
 	local age = math.max(0, os.time() - state.t)
 	local elapsed = age < 3600 and math.floor(age / 60) .. " " .. texts[4] or math.floor(age / 3600) .. " " .. texts[5]
-	return string.format("%s: %d %s В· %s %s В· supremevalues.com", texts[1], state.n, texts[7], elapsed, texts[6])
+	return string.format("%s: %d %s · %s %s · supremevalues.com", texts[1], state.n, texts[7], elapsed, texts[6])
 end
 
 function TradeValues.install(context)
@@ -7276,7 +7276,7 @@ function Boombox.playerUI(state)
 		local track = Boombox.track(state, id) or (id and {id = id, name = id})
 		title.Text = track and Boombox.displayName(state, track) or context.translation.tr("Nothing selected")
 		local text = not equipped and "Radio not equipped" or playing and "Playing" or "Stopped"
-		status.Text = context.translation.tr(text) .. (track and ("  В·  " .. (track.lang or "ID " .. track.id)) or "")
+		status.Text = context.translation.tr(text) .. (track and ("  ·  " .. (track.lang or "ID " .. track.id)) or "")
 		pcall(context.nova.Icons.apply, play, playing and "square" or "play")
 		context.nova.paint(shuffle, "ImageColor3", state.settings.random and "Accent" or "Muted", "Quick")
 	end
@@ -7679,7 +7679,7 @@ function GunFeature.installAuto(context)
 				Default = tonumber(settings.agDist) or 1000, Decimals = 0,
 				Display = function(value)
 					value = tonumber(value) or 0
-					return value >= 1000 and "в€ћ" or tostring(math.floor(value))
+					return value >= 1000 and "„" or tostring(math.floor(value))
 				end,
 				Callback = function(value) settings.agDist = value end})
 		end})
@@ -8215,7 +8215,7 @@ end
 function ServerIdentity.MapVote.status(state, active)
 	local translate = state.context.translation.tr
 	local remaining = state.startT and math.max(0, math.ceil(15 - (state.context.environment.os.clock() - state.startT)))
-	local suffix = active and remaining and "  В·  " .. remaining .. "s" or ""
+	local suffix = active and remaining and "  ·  " .. remaining .. "s" or ""
 	if state.busy then return translate(state.status ~= "" and state.status or "Voting") .. "  " .. state.done .. "/" .. state.want .. suffix end
 	if state.status ~= "" and state.idx and state.done > 0 then return translate(state.status) .. "  +" .. state.done .. suffix end
 	if state.status ~= "" and state.idx and state.status ~= "Voting" then return translate(state.status) .. suffix end
@@ -8417,13 +8417,13 @@ function ServerIdentity.MapVote.renderPriority(state)
 		local off = state.cfg.off[key] == true
 		if not off then rank += 1 end
 		row.frame.LayoutOrder = index
-		row.rank.Text = off and "В·" or tostring(rank)
+		row.rank.Text = off and "·" or tostring(rank)
 		row.image.Image = vote.icon(state, key) or ""
 		row.image.ImageTransparency = off and 0.6 or 0
 		row.label.TextTransparency = off and 0.5 or 0
 		row.up.TextTransparency = index == 1 and 0.7 or 0
 		row.down.TextTransparency = index == #state.cfg.order and 0.7 or 0
-		row.toggle.Text = off and "в—‹" or "в—Џ"
+		row.toggle.Text = off and "○" or "●"
 	end
 end
 
@@ -8487,7 +8487,7 @@ function ServerIdentity.MapVote.panel(state)
 		return object
 	end
 	local stop = button(context.translation.tr("Stop"), -88, 46, function() state.stop = true end)
-	button("в€’", -60, 20, function() ServerIdentity.MapVote.changeCount(state, -1) end)
+	button("‒", -60, 20, function() ServerIdentity.MapVote.changeCount(state, -1) end)
 	button("+", -10, 20, function() ServerIdentity.MapVote.changeCount(state, 1) end)
 	local count = create("TextLabel", {BackgroundTransparency = 1, AnchorPoint = vector.new(1, 0), Position = dimension.new(1, -30, 0, 7),
 		Size = dimension.fromOffset(30, 22), Text = tostring(state.cfg.count), Font = environment.Enum.Font.GothamBold, TextSize = 11,
@@ -12055,7 +12055,7 @@ function NovaWindow.createClass(environment, nova)
 		if section.SlotGlow then theme.bind(section.SlotGlow, "ImageColor3", "Accent") end
 		nova.icon({Parent = ghost, Icon = "picture-in-picture-2", Size = 20, Pos = environment.UDim2.fromScale(0.5, 0.42),
 			Anchor = environment.Vector2.new(0.5, 0.5), Color = "Faint"})
-		local caption = nova.label({Parent = ghost, Text = nova.tr("Floating В· drag back to dock"), Font = nova.Font.Medium(), Size = 12,
+		local caption = nova.label({Parent = ghost, Text = nova.tr("Floating · drag back to dock"), Font = nova.Font.Medium(), Size = 12,
 			Pos = environment.UDim2.fromScale(0, 0.42), Box = environment.UDim2.new(1, 0, 0, 16), AlignX = environment.Enum.TextXAlignment.Center, Color = "Faint"})
 		caption.Position = environment.UDim2.new(0, 0, 0.42, 16)
 		section.Slot = slot
@@ -13834,7 +13834,7 @@ function NovaWindow.createClass(environment, nova)
 				row.label.TextColor3 = item.on and environment.Color3.new(1, 1, 1) or environment.Color3.fromRGB(200, 203, 214)
 				row.frame.BackgroundColor3 = item.on and nova.Theme.resolve("Accent") or environment.Color3.new(1, 1, 1)
 				row.frame.BackgroundTransparency = item.on and 0.2 or 0.92
-				row.switch.Text = type(item.entry.toggle) == "function" and (item.on and "в—Џ" or "в—‹") or ""
+				row.switch.Text = type(item.entry.toggle) == "function" and (item.on and "●" or "○") or ""
 				row.switch.TextColor3 = item.on and nova.Theme.resolve("Accent") or environment.Color3.fromRGB(200, 203, 214)
 			end
 			if window.KbCap ~= row then
@@ -13917,10 +13917,10 @@ function NovaWindow.createClass(environment, nova)
 			FontFace = nova.Font.Bold(), TextSize = 13, ZIndex = 8, Parent = head})
 		local count = utility.new("TextLabel", {Name = "Count", Text = "0/0", BackgroundTransparency = 1, Position = environment.UDim2.new(1, -100, 0, 0),
 			Size = environment.UDim2.fromOffset(40, 32), TextColor3 = environment.Color3.new(1, 1, 1), FontFace = nova.Font.Bold(), TextSize = 10, ZIndex = 8, Parent = head})
-		local edit = utility.new("TextButton", {Name = "Edit", Text = "вњЋ", AutoButtonColor = false, BackgroundTransparency = 1,
+		local edit = utility.new("TextButton", {Name = "Edit", Text = "✎", AutoButtonColor = false, BackgroundTransparency = 1,
 			Position = environment.UDim2.new(1, -55, 0, 0), Size = environment.UDim2.fromOffset(22, 32), TextColor3 = environment.Color3.new(1, 1, 1),
 			FontFace = nova.Font.Bold(), TextSize = 14, Visible = not window.IsTouch, ZIndex = 9, Parent = head})
-		local fold = utility.new("TextButton", {Name = "Fold", Text = "вЊѓ", AutoButtonColor = false, BackgroundTransparency = 1,
+		local fold = utility.new("TextButton", {Name = "Fold", Text = "⌃", AutoButtonColor = false, BackgroundTransparency = 1,
 			Position = environment.UDim2.new(1, -30, 0, 0), Size = environment.UDim2.fromOffset(22, 32), TextColor3 = environment.Color3.new(1, 1, 1),
 			FontFace = nova.Font.Bold(), TextSize = 14, ZIndex = 9, Parent = head})
 		local list = utility.new("ScrollingFrame", {Name = "List", Position = environment.UDim2.fromOffset(0, 32), Size = environment.UDim2.new(1, 0, 1, -32),
@@ -13933,7 +13933,7 @@ function NovaWindow.createClass(environment, nova)
 		window.KeybindFrame, window.KeybindList, window.KbRows = frame, list, {}
 		window.KbEmpty, window.KbCountLabel = empty, count
 		window.KbEdit, window.KbFold = false, window.State.get("keybindFold", false) == true
-		fold.Text = window.KbFold and "вЊ„" or "вЊѓ"
+		fold.Text = window.KbFold and "⌄" or "⌃"
 		nova.Theme.onChange(function(role)
 			if role ~= "Accent" or window.Destroyed then return end
 			for _, row in window.KbRows do row.on = nil end
@@ -13943,7 +13943,7 @@ function NovaWindow.createClass(environment, nova)
 			nova.Sound.play("click")
 			window:_kbCancel()
 			window.KbEdit = not window.KbEdit
-			if window.KbEdit and window.KbFold then window.KbFold = false; window.State.set("keybindFold", false); fold.Text = "вЊѓ" end
+			if window.KbEdit and window.KbFold then window.KbFold = false; window.State.set("keybindFold", false); fold.Text = "⌃" end
 			window:_kbRebuild()
 		end)
 		fold.MouseButton1Click:Connect(function()
@@ -13952,7 +13952,7 @@ function NovaWindow.createClass(environment, nova)
 			window.KbFold = not window.KbFold
 			if window.KbFold then window.KbEdit = false end
 			window.State.set("keybindFold", window.KbFold)
-			fold.Text = window.KbFold and "вЊ„" or "вЊѓ"
+			fold.Text = window.KbFold and "⌄" or "⌃"
 			window:_kbRebuild()
 		end)
 
@@ -16662,7 +16662,7 @@ function NovaTab.createClass(environment, nova)
 		end)
 		hit.MouseEnter:Connect(function()
 			if options.Collapsible ~= false then nova.paint(section.Chev, "ImageColor3", "Text", "Quick") end
-			window:ShowTip("Drag out to float В· click to fold")
+			window:ShowTip("Drag out to float · click to fold")
 		end)
 		utility.leave(hit, function()
 			nova.paint(section.Chev, "ImageColor3", "Faint", "Quick")
@@ -17050,11 +17050,11 @@ function Translation.create()
 	local translator = {
 		lang = "en", reg = {}, searchRegs = {}, onChange = {},
 		data = {en = {}, ru = {
-			["%d online"] = "%d РІ РёРіСЂРµ",
-			["%dd"] = "%dРґ",
+			["%d online"] = "%d в игре",
+			["%dd"] = "%dд",
 			["%dh"] = "%dч",
-			["%dm"] = "%dРј",
-			["8D Audio"] = "8D Р·РІСѓРє",
+			["%dm"] = "%dм",
+			["8D Audio"] = "8D звук",
 			["A SoundCloud track link, or a DIRECT link to an mp3/ogg file. A download page will not work."] = "Ссылка на трек SoundCloud или ПРЯМАЯ ссылка на mp3/ogg. Страница скачивания не подойдёт.",
 			["A feature doesn't work"] = "Функция не работает",
 			["AA Mode"] = "Режим",
@@ -17074,17 +17074,17 @@ function Translation.create()
 			["Added"] = "Добавлено",
 			["Admin secret (paste once)"] = "Секрет админа (вставить один раз)",
 			["After Hours"] = "После полуночи",
-			["Aim & combat"] = "РђРёРј Рё Р±РѕР№",
+			["Aim & combat"] = "Аим и бой",
 			["Aim Debug"] = "Дебаг аима",
 			["Aim Version"] = "Версия аима",
 			["AimBot FOV"] = "Круг аима (FOV)",
 			["AimBot Type"] = "Тип аимбота",
-			["AimBot"] = "РђРёРјР±РѕС‚",
+			["AimBot"] = "Аимбот",
 			["Air Dance"] = "Безумие",
-			["Air"] = "Р’РѕР·РґСѓС…",
+			["Air"] = "Воздух",
 			["All your settings will be reset to the script's default config. Saved configs stay."] = "Все твои настройки сбросятся на конфиг скрипта по умолчанию. Сохранённые конфиги останутся.",
-			["All"] = "Р’СЃРµ",
-			["Already in the list"] = "РЈР¶Рµ РІ СЃРїРёСЃРєРµ",
+			["All"] = "Все",
+			["Already in the list"] = "Уже в списке",
 			["Already sent"] = "Уже отправлено",
 			["Amber Glow"] = "Янтарный",
 			["Ambient level"] = "Уровень фона",
@@ -17099,7 +17099,7 @@ function Translation.create()
 			["Animation packs"] = "Паки анимаций",
 			["Animation"] = "Анимация",
 			["Animations"] = "Анимации",
-			["Anime"] = "РђРЅРёРјРµ",
+			["Anime"] = "Аниме",
 			["Anti AFK"] = "Анти-AFK",
 			["Anti Aim"] = "Анти-аим",
 			["Anti Coin"] = "Анти-монеты",
@@ -17115,12 +17115,12 @@ function Translation.create()
 			["Apply"] = "Применить",
 			["Applying"] = "Применяю",
 			["Arctic"] = "Арктика",
-			["Arms"] = "Р СѓРєРё",
+			["Arms"] = "Руки",
 			["Ash Gray"] = "Пепельный",
 			["Atmosphere"] = "Атмосфера",
 			["Audio Effects"] = "Эффекты звука",
 			["Aura Radius"] = "Радиус ауры",
-			["Auras"] = "РђСѓСЂС‹",
+			["Auras"] = "Ауры",
 			["Auto Bomb Jump Button"] = "Кнопка бомба-прыжка",
 			["Auto Bomb Jump"] = "Бомба-прыжок",
 			["Auto Buy"] = "Автопокупка",
@@ -17163,7 +17163,7 @@ function Translation.create()
 			["Backtrack Color"] = "Бэктрек: цвет",
 			["Backtrack Style"] = "Бэктрек: стиль",
 			["Backtrack"] = "Бэктрек",
-			["Backwards"] = "РЎРїРёРЅРѕР№",
+			["Backwards"] = "Спиной",
 			["Bad config data"] = "Конфиг повреждён",
 			["Bad words are not allowed"] = "Мат запрещён",
 			["Balance"] = "Баланс",
@@ -17173,10 +17173,10 @@ function Translation.create()
 			["Bass"] = "Басы",
 			["Beams"] = "Лучи",
 			["Behavior"] = "Поведение",
-			["Bhop Button"] = "РљРЅРѕРїРєР° Р±С…РѕРїР°",
+			["Bhop Button"] = "Кнопка бхопа",
 			["Bhop Key"] = "Bhop",
 			["Bhop Power"] = "Сила бхопа",
-			["Bhop Sound"] = "Р—РІСѓРє Р±С…РѕРїР°",
+			["Bhop Sound"] = "Звук бхопа",
 			["Bhop"] = "Бхоп",
 			["Bhop: OFF"] = "Бхоп: ВЫКЛ",
 			["Bind"] = "Бинд",
@@ -17184,7 +17184,7 @@ function Translation.create()
 			["Blood Moon"] = "Кровавая луна",
 			["Blood Red"] = "Кровавый",
 			["Bloom"] = "Свечение",
-			["Blue"] = "РЎРёРЅРёР№",
+			["Blue"] = "Синий",
 			["Blur Strength"] = "Сила размытия",
 			["Blur background"] = "Размытие фона",
 			["Blur behind menu"] = "Размытие за меню",
@@ -17193,7 +17193,7 @@ function Translation.create()
 			["Blurs the game behind the menu"] = "Размывает игру за меню",
 			["Bomb Jump"] = "Бомба-прыжок",
 			["Boombox"] = "Бумбокс",
-			["Bottom"] = "РЎРЅРёР·Сѓ",
+			["Bottom"] = "Снизу",
 			["Bounce"] = "Прыжки",
 			["Box Brightness"] = "Яркость бокса",
 			["Box Color"] = "Цвет бокса",
@@ -17209,7 +17209,7 @@ function Translation.create()
 			["Bullet Tracers"] = "Трейсеры пуль",
 			["Bundles"] = "Бандлы",
 			["Buttons Style"] = "Стиль кнопок",
-			["Bye"] = "РџРѕРєР°",
+			["Bye"] = "Пока",
 			["Camera Flick"] = "Флик камерой",
 			["Cancel"] = "Отмена",
 			["Candies"] = "Конфеты",
@@ -17232,7 +17232,7 @@ function Translation.create()
 			["Checking..."] = "Проверяю...",
 			["Chipmunk"] = "Бурундук",
 			["Cinematic Film"] = "Кинофильм",
-			["Cinematic"] = "РљРёРЅРѕ",
+			["Cinematic"] = "Кино",
 			["Classic"] = "Классика",
 			["Clear All"] = "Очистить всё",
 			["Clear combo"] = "Очистить комбо",
@@ -17295,22 +17295,22 @@ function Translation.create()
 			["Create a config or import one by key below."] = "Создай конфиг или импортируй по ключу ниже.",
 			["Create config"] = "Создать конфиг",
 			["Crosshair"] = "Прицел",
-			["Cubes"] = "РљСѓР±С‹",
+			["Cubes"] = "Кубы",
 			["Cursor Brightness"] = "Яркость курсора",
 			["Cursor Color"] = "Цвет курсора",
-			["Cursor"] = "РљСѓСЂСЃРѕСЂ",
+			["Cursor"] = "Курсор",
 			["Custom Color"] = "Свой цвет",
 			["Custom Cursor"] = "Кастом курсор",
 			["Custom Skies"] = "Кастом небо",
 			["Custom Sounds"] = "Кастом звуки",
 			["Custom accent"] = "Свой акцент",
-			["Custom"] = "РЎРІРѕР№",
+			["Custom"] = "Свой",
 			["Cyan"] = "Голубой",
 			["Cyanic"] = "Циан",
 			["Cyberpunk"] = "Киберпанк",
 			["Daily limit reached"] = "Лимит треков на сегодня",
 			["Dark Fog"] = "Тёмный туман",
-			["Dark"] = "РўСЊРјР°",
+			["Dark"] = "Тьма",
 			["Darken"] = "Затемнение",
 			["Dashed"] = "Пунктир",
 			["Day"] = "День",
@@ -17365,8 +17365,8 @@ function Translation.create()
 			["ESP"] = "Метки",
 			["ESP, world lighting and effects"] = "ESP, освещение и эффекты",
 			["EXP Farm"] = "Фарм опыта",
-			["Echo"] = "Р­С…Рѕ",
-			["Economy"] = "Р­РєРѕРЅРѕРјРёРєР°",
+			["Echo"] = "Эхо",
+			["Economy"] = "Экономика",
 			["Edge shade"] = "Затемнение краёв",
 			["Edit Stop #"] = "Изменить точку #",
 			["Effect"] = "Эффект",
@@ -17432,7 +17432,7 @@ function Translation.create()
 			["Fetching config..."] = "Получаю конфиг...",
 			["Fill Strength"] = "Сила заливки",
 			["Filled"] = "Заливка",
-			["Fire"] = "РћРіРѕРЅСЊ",
+			["Fire"] = "Огонь",
 			["Fit to screen"] = "Подгонка под экран",
 			["Flames"] = "Пламя",
 			["Flick Angle"] = "Угол флика",
@@ -17468,7 +17468,7 @@ function Translation.create()
 			["Frames (surfaces)"] = "Фреймы (поверхности)",
 			["Free anims"] = "Анимации",
 			["Free bundles, emotes and skins"] = "Бесплатные бандлы, эмоции и скины",
-			["Frostbite"] = "РњРѕСЂРѕР·",
+			["Frostbite"] = "Мороз",
 			["Frozen Bloom Aura"] = "Ледяное цветение (аура)",
 			["Fruit ESP"] = "Метки фруктов",
 			["Fruit"] = "Фрукты",
@@ -17480,7 +17480,7 @@ function Translation.create()
 			["GUIDE"] = "ГИД",
 			["Galaxy Purple"] = "Галактика",
 			["Game Sounds Volume"] = "Громкость звуков игры",
-			["Game Sounds"] = "Р—РІСѓРєРё РёРіСЂС‹",
+			["Game Sounds"] = "Звуки игры",
 			["Game"] = "Как в игре",
 			["Gears"] = "Снаряжение",
 			["Gems"] = "Гемы",
@@ -17519,7 +17519,7 @@ function Translation.create()
 			["Hair"] = "Волосы",
 			["Halloween Key"] = "Хэллоуин-ключ",
 			["Halloween theme"] = "Хэллоуин-тема",
-			["Halo"] = "РќРёРјР±",
+			["Halo"] = "Нимб",
 			["Hats"] = "Шляпы",
 			["Haze"] = "Дымка",
 			["Head"] = "Голова",
@@ -17539,14 +17539,14 @@ function Translation.create()
 			["Highlight body"] = "Подсветка тела",
 			["Hip Height Value"] = "Высота",
 			["Hip Height"] = "Высота над землёй",
-			["Hip Hop"] = "РҐРёРї-С…РѕРї",
+			["Hip Hop"] = "Хип-хоп",
 			["Hold (don't stop when moving)"] = "Удержание (не стопить при движении)",
 			["Hold"] = "Удержание",
 			["Hop Mode"] = "Режим отскока",
 			["Hopping: %d/%d players"] = "Прыгаю: %d/%d игроков",
 			["Horizon offset"] = "Сдвиг горизонта",
 			["Horizon"] = "Горизонт",
-			["Horror"] = "РҐРѕСЂСЂРѕСЂ",
+			["Horror"] = "Хоррор",
 			["Hour"] = "Час",
 			["House"] = "Хаус",
 			["Hover"] = "Левитация",
@@ -17613,11 +17613,11 @@ function Translation.create()
 			["Killing"] = "Убивает",
 			["Kills"] = "Убийства",
 			["Knife Effects"] = "Эффекты ножа",
-			["Knife On Belt"] = "РќРѕР¶ РЅР° РїРѕСЏСЃРµ",
-			["Knife Throw Aimbot"] = "РђРёРјР±РѕС‚ Р±СЂРѕСЃРєР° РЅРѕР¶Р°",
-			["Knife Throw Button"] = "РљРЅРѕРїРєР° Р±СЂРѕСЃРєР° РЅРѕР¶Р°",
+			["Knife On Belt"] = "Нож на поясе",
+			["Knife Throw Aimbot"] = "Аимбот броска ножа",
+			["Knife Throw Button"] = "Кнопка броска ножа",
 			["Knife Throw"] = "Бросок ножа",
-			["Knife"] = "РќРѕР¶",
+			["Knife"] = "Нож",
 			["Lamp brightness"] = "Яркость ламп",
 			["Lamp shadows"] = "Тени от ламп",
 			["Language"] = "Язык",
@@ -17625,7 +17625,7 @@ function Translation.create()
 			["Last Drop"] = "Последний дроп",
 			["Latitude"] = "Широта",
 			["Launcher button"] = "Кнопка запуска",
-			["Legs"] = "РќРѕРіРё",
+			["Legs"] = "Ноги",
 			["Less time = faster pickup"] = "Меньше секунд — быстрее подбор",
 			["Library"] = "Библиотека",
 			["Light colors"] = "Цвета света",
@@ -17672,7 +17672,7 @@ function Translation.create()
 			["Midday"] = "Полдень",
 			["Midnight Blue"] = "Полуночный синий",
 			["Midnight"] = "Полночь",
-			["Mine"] = "РњРѕРё",
+			["Mine"] = "Мои",
 			["Minimal"] = "Минимал",
 			["Mobile"] = "Телефон",
 			["Mode"] = "Режим",
@@ -17753,7 +17753,7 @@ function Translation.create()
 			["No servers found, try again"] = "Серверов не нашёл — попробуй ещё раз",
 			["No shadows"] = "Без теней",
 			["No songs add ID + name above"] = "Треков нет — добавь ID и название выше",
-			["No songs"] = "РЎРїРёСЃРѕРє РїСѓСЃС‚",
+			["No songs"] = "Список пуст",
 			["No votes"] = "Нет оценок",
 			["Noir"] = "Нуар",
 			["None"] = "Нет",
@@ -17788,9 +17788,9 @@ function Translation.create()
 			["Original"] = "Оригинал",
 			["Our Discord"] = "Наш Discord",
 			["Outdoor"] = "Снаружи",
-			["Outline"] = "РћР±РІРѕРґРєР°",
+			["Outline"] = "Обводка",
 			["Overcast"] = "Пасмурно",
-			["Overview"] = "РћР±Р·РѕСЂ",
+			["Overview"] = "Обзор",
 			["Panel color"] = "Цвет панели",
 			["Panels are floating"] = "Панели откреплены",
 			["Particles"] = "Частицы",
@@ -17814,7 +17814,7 @@ function Translation.create()
 			["Pin"] = "Закрепить",
 			["Pink"] = "Розовый",
 			["Pinned"] = "Закреплён",
-			["Pitch"] = "РўРѕРЅ",
+			["Pitch"] = "Тон",
 			["Plasma"] = "Плазма",
 			["Plastic Materials"] = "Пластиковые материалы",
 			["Play For Everyone"] = "Включить всем",
@@ -17831,7 +17831,7 @@ function Translation.create()
 			["Playing. Preloaded clients start instantly."] = "Играет. У кого предзагружено — начнётся сразу.",
 			["Plays the track for everyone, then drops props from the sky."] = "Включает трек всем, затем с неба начинают падать пропы.",
 			["Point Blank (1 stud)"] = "В упор (1 стад)",
-			["Pop"] = "РџРѕРї",
+			["Pop"] = "Поп",
 			["Popular"] = "Популярные",
 			["Pranks, flings, toys and emotes"] = "Приколы, флинг, игрушки и эмоции",
 			["Prediction (ms)"] = "Предикт (мс)",
@@ -17869,7 +17869,7 @@ function Translation.create()
 			["Quality"] = "Качество",
 			["Quick Teleport"] = "Быстрый телепорт",
 			["R&B"] = "R&B",
-			["RU Rap"] = "Р СѓСЃСЃРєРёР№ СЂСЌРї",
+			["RU Rap"] = "Русский рэп",
 			["Radio not equipped buy & wear the Radio gamepass"] = "Радио не надето — купи и надень геймпасс Radio",
 			["Radio not equipped"] = "Радио не надето",
 			["Rain Count"] = "Сколько штук",
@@ -17944,8 +17944,8 @@ function Translation.create()
 			["Rings"] = "Кольца",
 			["Roblox did not respond to the teleport"] = "Roblox не ответил на телепорт (экзекутор глушит вызов)",
 			["Roblox replied"] = "Ответ Roblox",
-			["Robot"] = "Р РѕР±РѕС‚",
-			["Rock"] = "Р РѕРє",
+			["Robot"] = "Робот",
+			["Rock"] = "Рок",
 			["Role ESP Style"] = "Стиль ESP ролей",
 			["Role ESP"] = "ESP ролей",
 			["Role Farm"] = "Фарм ролей",
@@ -17970,11 +17970,11 @@ function Translation.create()
 			["Search auras"] = "Поиск аур",
 			["Search configs  ·  %d"] = "Поиск конфигов  ·  %d",
 			["Search configs or players"] = "Поиск конфигов и игроков",
-			["Search player"] = "РџРѕРёСЃРє РёРіСЂРѕРєР°",
-			["Search skins"] = "РџРѕРёСЃРє СЃРєРёРЅР°",
-			["Search"] = "РџРѕРёСЃРє",
-			["Search..."] = "РџРѕРёСЃРє...",
-			["Searching"] = "РџРѕРёСЃРє",
+			["Search player"] = "Поиск игрока",
+			["Search skins"] = "Поиск скина",
+			["Search"] = "Поиск",
+			["Search..."] = "Поиск...",
+			["Searching"] = "Поиск",
 			["Searching..."] = "Ищу сервер...",
 			["Secret removed from this machine."] = "Секрет удалён с этого устройства.",
 			["Seeds"] = "Семена",
@@ -18054,10 +18054,10 @@ function Translation.create()
 			["Skin Catalog"] = "Каталог скинов",
 			["Skin equipped"] = "Скин надет",
 			["Skin on"] = "Скин надет",
-			["Skin removed"] = "РЎРєРёРЅ СЃРЅСЏС‚",
-			["Skin"] = "РЎРєРёРЅ",
+			["Skin removed"] = "Скин снят",
+			["Skin"] = "Скин",
 			["Skins & effects"] = "Скины и эффекты",
-			["Skins"] = "РЎРєРёРЅС‹",
+			["Skins"] = "Скины",
 			["Skulls"] = "Черепа",
 			["Sky details"] = "Детали неба",
 			["Sky"] = "В небо",
@@ -18077,7 +18077,7 @@ function Translation.create()
 			["SoundCloud key not found - their site layout changed."] = "Ключ SoundCloud не найден — у них поменялась вёрстка.",
 			["SoundCloud: getting the key..."] = "SoundCloud: получаю ключ...",
 			["SoundCloud: resolving the track..."] = "SoundCloud: ищу трек...",
-			["Sounds"] = "Р—РІСѓРєРё",
+			["Sounds"] = "Звуки",
 			["Spectating"] = "Наблюдаю",
 			["Speed & Jump"] = "Скорость и прыжок",
 			["Speed (delay, 0 = max)"] = "Скорость (задержка, 0 = макс)",
@@ -18132,7 +18132,7 @@ function Translation.create()
 			["Sway"] = "Покачивание",
 			["Swim"] = "Плавание",
 			["System"] = "Система",
-			["TP Player"] = "РўРџ Рє РёРіСЂРѕРєСѓ",
+			["TP Player"] = "ТП к игроку",
 			["TP Role"] = "ТП к роли",
 			["Tags"] = "Теги",
 			["Tail Color"] = "Цвет хвоста",
@@ -18178,7 +18178,7 @@ function Translation.create()
 			["Too short - that does not look like the secret."] = "Слишком коротко — не похоже на секрет.",
 			["Tool Chams"] = "Чамсы на оружие",
 			["Tooltips"] = "Подсказки",
-			["Top Rock"] = "РўРѕРї-СЂРѕРє",
+			["Top Rock"] = "Топ-рок",
 			["Top"] = "Сверху",
 			["Topics"] = "Темы",
 			["Torso"] = "Тело",
@@ -18202,7 +18202,7 @@ function Translation.create()
 			["Trade Value Counter"] = "Счётчик стоимости трейда",
 			["Trade"] = "Трейд",
 			["Trail"] = "След",
-			["Trap"] = "РўСЂСЌРї",
+			["Trap"] = "Трэп",
 			["Treble"] = "Высокие",
 			["Trending"] = "В тренде",
 			["Troll Fun"] = "Тролл-фан",
@@ -18211,9 +18211,9 @@ function Translation.create()
 			["Trolly NPC"] = "Тролли в лобби",
 			["Trolly Volume"] = "Громкость Тролли",
 			["Try again in a few seconds"] = "Попробуй через пару секунд",
-			["Try again later"] = "РџРѕРїСЂРѕР±СѓР№ РїРѕР·Р¶Рµ",
+			["Try again later"] = "Попробуй позже",
 			["Turn off the heavy stuff: Shaders, Texture Pack, Weather and ESP glow. Your FPS will thank you."] = "Выключи тяжёлое: шейдеры, Texture Pack, погоду и свечение ESP. FPS скажет спасибо.",
-			["Twirl"] = "Р’РёС…СЂСЊ",
+			["Twirl"] = "Вихрь",
 			["UI Size"] = "Размер меню",
 			["UI Theme"] = "Тема меню",
 			["UI Transparency"] = "Прозрачность меню",
@@ -18250,16 +18250,16 @@ function Translation.create()
 			["Waiting"] = "Ожидание",
 			["Walk Speed Value"] = "Скорость ходьбы",
 			["Walk Speed"] = "Скорость ходьбы",
-			["Walk"] = "РҐРѕРґСЊР±Р°",
+			["Walk"] = "Ходьба",
 			["Wall Hop"] = "Отскок от стен",
 			["Wallbang"] = "Сквозь стены",
-			["Water Vortex (Feet)"] = "Р’РѕРґСЏРЅРѕР№ РІРёС…СЂСЊ (РїРѕРґ РЅРѕРіРё)",
+			["Water Vortex (Feet)"] = "Водяной вихрь (под ноги)",
 			["Wave"] = "Волна",
 			["Weapon Skin Changer with its own Changer page in your inventory and Pulse rarity skins. Avatar skins, free animation bundles, emotes and combos that load without lag. Auras, hats, walk trails, self and tool chams. Everyone with Pulse sees your skins and effects too."] = "Смена скинов оружия со своей страницей Changer в инвентаре и скинами редкости Pulse. Скины аватара, бесплатные бандлы анимаций, эмоции и комбо, которые грузятся без лагов. Ауры, шляпы, следы, чамсы на себе и оружии. Все с Pulse видят твои скины и эффекты.",
 			["Weapon Skin Changer"] = "Смена скинов оружия",
-			["Weapon Skins"] = "РЎРєРёРЅС‹ РѕСЂСѓР¶РёСЏ",
+			["Weapon Skins"] = "Скины оружия",
 			["Wear"] = "Надеть",
-			["Weather"] = "РџРѕРіРѕРґР°",
+			["Weather"] = "Погода",
 			["What's new?"] = "Что нового?",
 			["White"] = "Белый",
 			["Who are you?"] = "Ты кто?",
@@ -18271,13 +18271,13 @@ function Translation.create()
 			["Wings"] = "Крылья",
 			["Wins"] = "Победы",
 			["Wobble"] = "Колебание",
-			["World"] = "РњРёСЂ",
+			["World"] = "Мир",
 			["Worn"] = "Надетые",
 			["Wrong language for this chat"] = "Не тот язык для этого чата",
 			["X-Ray (see through walls)"] = "X-Ray (сквозь стены)",
 			["X-Ray Strength"] = "Сила X-Ray",
 			["X-Ray"] = "Сквозь стены",
-			["YOU "] = "РўР« ",
+			["YOU "] = "ТЫ ",
 			["Yesterday"] = "Вчера",
 			["You already published this config"] = "Ты уже опубликовал этот конфиг",
 			["You are already on this server"] = "Ты уже на этом сервере",
@@ -18285,7 +18285,7 @@ function Translation.create()
 			["You can publish up to 3 configs"] = "Можно опубликовать до 3 конфигов",
 			["You can't rate your own config"] = "Свой конфиг оценивать нельзя",
 			["You need the in-game Radio gamepass to play music. Buy it, then EQUIP (wear) the radio."] = "Для музыки нужен игровой геймпасс Radio. Купи его и НАДЕНЬ радио.",
-			["Your HWID"] = "РўРІРѕР№ HWID",
+			["Your HWID"] = "Твой HWID",
 			["Your account is too new"] = "Аккаунт слишком новый",
 			["Your config"] = "Твой конфиг",
 			["Your rating: %d"] = "Твоя оценка: %d",
@@ -18296,15 +18296,15 @@ function Translation.create()
 			["bundles"] = "бандлы",
 			["downloads"] = "скачиваний",
 			["emotes"] = "эмоции",
-			["favs"] = "РёР·Р±СЂ.",
-			["min"] = "РјРёРЅ",
+			["favs"] = "избр.",
+			["min"] = "мин",
 			["new pings"] = "новых упоминаний",
 			["none"] = "никто",
 			["now"] = "сейчас",
 			["online"] = "в сети",
 			["published"] = "опубликован",
 			["selected"] = "выбрано",
-			["skins"] = "СЃРєРёРЅРѕРІ",
+			["skins"] = "скинов",
 			["votes"] = "оценок",
 			["Map Vote"] = "Голосование за карту",
 			["Votes to add"] = "Сколько голосов",
@@ -18350,13 +18350,13 @@ function Translation.create()
 			["Show All Effects"] = "Показать все эффекты",
 			["Stop Showing"] = "Остановить показ",
 			["Slash"] = "Разрез",
-			["Blood"] = "РљСЂРѕРІСЊ",
+			["Blood"] = "Кровь",
 			["Soul"] = "Душа",
 			["Shatter"] = "Осколки",
 			["Void"] = "Бездна",
 			["Sever"] = "Рассечение",
 			["Reaper"] = "Жнец",
-			["Impale"] = "РЁРёРїС‹",
+			["Impale"] = "Шипы",
 			["Inferno"] = "Пекло",
 			["Shadow"] = "Тень",
 			["Vampire"] = "Вампир",
@@ -18412,14 +18412,14 @@ function Translation.create()
 			["Spirit Bomb"] = "Генки-дама",
 			["Ricochet"] = "Рикошет",
 			["Tesseract"] = "Тессеракт",
-			["Cannonball"] = "РЇРґСЂРѕ",
+			["Cannonball"] = "Ядро",
 			["Bubble"] = "Пузырь",
 			["Drones"] = "Дроны",
 			["Disco"] = "Диско",
 			["Earthquake"] = "Землетрясение",
 			["Glacier"] = "Ледник",
 			["Execution"] = "Казнь",
-			["Crows"] = "Р’РѕСЂРѕРЅС‹",
+			["Crows"] = "Вороны",
 			["KnifeRain"] = "Дождь ножей",
 			["Knife Rain"] = "Дождь ножей",
 			["Sand"] = "Песок",
@@ -18429,8 +18429,8 @@ function Translation.create()
 			["Paint"] = "Краска",
 			["Shred"] = "Нарезка",
 			["Petrify"] = "Окаменение",
-			["Poison"] = "РЇРґ",
-			["Ninja"] = "РќРёРЅРґР·СЏ",
+			["Poison"] = "Яд",
+			["Ninja"] = "Ниндзя",
 			["Firework"] = "Фейерверк",
 			["Tornado"] = "Торнадо",
 			["Balloon"] = "Шарик",
@@ -23753,19 +23753,19 @@ function FarmRuntime.Webhook.embed(state, kind, reason)
 	local profile = FarmRuntime.Webhook.profile(state)
 	local number = FarmRuntime.Webhook.number
 	local fields = {
-		{name = "рџЋ’ Session", value = "**+" .. number(session) .. "**", inline = true},
-		{name = "рџ“€ Per hour", value = "~" .. number(rate * 60), inline = true},
+		{name = "🎒 Session", value = "**+" .. number(session) .. "**", inline = true},
+		{name = "📀 Per hour", value = "~" .. number(rate * 60), inline = true},
 		{name = "🆕 Since last report", value = "+" .. number(math.max(session - (state.lastSess or 0), 0)), inline = true},
 	}
-	if profile.candies ~= nil then table.insert(fields, {name = "рџЌ¬ Candies", value = number(profile.candies), inline = true}) end
-	if profile.coins then table.insert(fields, {name = "рџЄ™ Coins", value = number(profile.coins), inline = true}) end
-	table.insert(fields, {name = "рџЏ† All-time farmed", value = number(total), inline = true})
+	if profile.candies ~= nil then table.insert(fields, {name = "🍬 Candies", value = number(profile.candies), inline = true}) end
+	if profile.coins then table.insert(fields, {name = "🪙 Coins", value = number(profile.coins), inline = true}) end
+	table.insert(fields, {name = "🏆 All-time farmed", value = number(total), inline = true})
 	if profile.level then
 		local prestige = FarmRuntime.Webhook.prestiges[profile.prestige or 0] or tostring(profile.prestige)
-		table.insert(fields, {name = "в­ђ Level", value = tostring(profile.level) .. (prestige ~= "" and " В· " .. prestige or ""), inline = true})
+		table.insert(fields, {name = "⭐ Level", value = tostring(profile.level) .. (prestige ~= "" and " · " .. prestige or ""), inline = true})
 	end
-	table.insert(fields, {name = "рџ“Ќ Status", value = FarmRuntime.Webhook.statuses[status] or tostring(status), inline = true})
-	table.insert(fields, {name = "вЏ± Runtime", value = FarmRuntime.Webhook.duration(environment.os.clock() - state.startAt), inline = true})
+	table.insert(fields, {name = "📍 Status", value = FarmRuntime.Webhook.statuses[status] or tostring(status), inline = true})
+	table.insert(fields, {name = "⏱ Runtime", value = FarmRuntime.Webhook.duration(environment.os.clock() - state.startAt), inline = true})
 
 	local title = kind == "test" and "Webhook Connected" or "Auto Farm Report"
 	local color = profile.candies ~= nil and 16753920 or 16104778
@@ -27053,7 +27053,7 @@ function EspRadar.create(state, player)
 		Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(player.UserId) .. "&w=60&h=60", ZIndex = 11}, frame)
 	create("UICorner", {CornerRadius = environment.UDim.new(1, 0)}, image)
 	local edge = stroke(image, 1.5)
-	local arrow = create("TextLabel", {BackgroundTransparency = 1, Size = environment.UDim2.fromScale(1, 1), Text = "в–І",
+	local arrow = create("TextLabel", {BackgroundTransparency = 1, Size = environment.UDim2.fromScale(1, 1), Text = "▲",
 		RichText = false, Font = environment.Enum.Font.GothamBlack, TextScaled = true, TextStrokeTransparency = 0, ZIndex = 11}, frame)
 	local text = create("TextLabel", {BackgroundTransparency = 1, AnchorPoint = environment.Vector2.new(0.5, 0),
 		Position = environment.UDim2.new(0.5, 0, 1, 3), Size = environment.UDim2.fromOffset(150, 16), TextSize = 11,
@@ -27620,7 +27620,7 @@ function EspFeature.boxControls(state)
 	EspFeature.toggle(state, "gradient", "Gradient", function()
 		EspFeature.colorpicker(state, "gradientColour", "Second Color")
 		EspFeature.dropdown(state, "boxGradStyle", "Box Gradient Style", {"Two Color", "Role Fade"})
-		EspFeature.slider(state, {field = "boxGradAngle", text = "Box Gradient Angle", min = 0, max = 360, decimals = 0, suffix = "В°"})
+		EspFeature.slider(state, {field = "boxGradAngle", text = "Box Gradient Angle", min = 0, max = 360, decimals = 0, suffix = "°"})
 	end)
 end
 
@@ -28444,7 +28444,7 @@ function KnifeAim.controls(state)
 		}, Callback = function(value) state.mode = value end})
 		section:Slider({Text = "Max Distance", Min = 30, Max = 400, Default = 250, Decimals = 0, Suffix = " st",
 			Callback = function(value) state.maxDist = value end})
-		section:Slider({Text = "Aim FOV", Min = 10, Max = 360, Default = 360, Decimals = 0, Suffix = "В°",
+		section:Slider({Text = "Aim FOV", Min = 10, Max = 360, Default = 360, Decimals = 0, Suffix = "°",
 			Callback = function(value) state.fov = value end})
 		section:Toggle({Text = "Wall Check", Default = true, Callback = function(value) state.wall, state.cache = not not value, nil end})
 		section:Toggle({Text = "Predict Movement", Default = true, Callback = function(value) state.predict, state.cache = not not value, nil end})
@@ -31900,7 +31900,7 @@ function WeaponSkins.updateCatalog(state)
 	if not state.catalog then return end
 	local items = SkinCatalog.filter(state.list or {}, state.kind, state.rarity, state.query)
 	local options = {}
-	for _, item in items do table.insert(options, {code = item.key, label = item.name .. " В· " .. item.type .. " В· " .. item.rarity}) end
+	for _, item in items do table.insert(options, {code = item.key, label = item.name .. " · " .. item.type .. " · " .. item.rarity}) end
 	state.catalog.SetOptions(options)
 end
 
@@ -42255,7 +42255,7 @@ function CustomCursor.gallery(state)
 		for _, item in ipairs({{"cursorSpin", "Spin"}, {"cursorPulse", "Pulse"}, {"cursorRainbow", "Rainbow"}, {"cursorClick", "Bounce"}}) do
 			if settings[item[1]] then table.insert(details, context.translation.tr(item[2])) end
 		end
-		detail.Text = table.concat(details, " В· ")
+		detail.Text = table.concat(details, " · ")
 		context.nova.paint(outline, "Color", shape ~= "Off" and "Accent" or "Glass", "Quick")
 		outline.Transparency = shape ~= "Off" and 0.45 or 0.86
 	end
@@ -42395,7 +42395,7 @@ function CustomCursor.install(context)
 	toggle("Recolor Images", "cursorTint")
 	toggle("Rainbow Cursor", "cursorRainbow", function() slider("Rainbow Speed", "cursorRainbowSpd", 1, 10) end)
 	toggle("Cursor Pulse", "cursorPulse", function() slider("Pulse Speed", "cursorPulseSpd", 1, 10); slider("Pulse Size", "cursorPulseAmt", 5, 80, "%") end)
-	toggle("Cursor Spin", "cursorSpin", function() slider("Spin Speed", "cursorSpinSpd", 10, 1080, "В°"); toggle("Reverse Spin", "cursorSpinRev") end)
+	toggle("Cursor Spin", "cursorSpin", function() slider("Spin Speed", "cursorSpinSpd", 10, 1080, "°"); toggle("Reverse Spin", "cursorSpinRev") end)
 	toggle("Click Bounce", "cursorClick", function() slider("Bounce Size", "cursorClickAmt", 5, 80, "%") end)
 	if context.inputService.InputBegan then context.connect(context.inputService.InputBegan, function(input)
 		if input.UserInputType == env.Enum.UserInputType.MouseButton1 then state.clickAt = os.clock() end
@@ -44306,7 +44306,7 @@ function Weather.install(context)
 	end})
 	section:Group({Title = "Wind", Side = "Left"})
 	slider("Wind strength", "wind", 0, 18, 1)
-	slider("Wind direction", "windAngle", 0, 360, 0, "В°")
+	slider("Wind direction", "windAngle", 0, 360, 0, "°")
 	slider("Falling speed", "speed", 60, 150, 0, "%")
 	toggle("Gentle gusts", "gusts")
 	section:Group({Title = "Sky", Side = "Right"})
@@ -47157,7 +47157,7 @@ function PulseApplication.Mobile.refresh(state)
 		button.BackgroundColor3 = style.style == "Glass" and environment.Color3.fromRGB(200, 205, 220) or environment.Color3.fromRGB(28, 28, 32)
 		button.BackgroundTransparency = style.style == "Glass" and 0.65 or 0.15
 		button.TextColor3 = environment.Color3.fromRGB(255, 255, 255)
-		button.Text = item.label .. (style.lock[item.key] and " рџ”’" or "")
+		button.Text = item.label .. (style.lock[item.key] and " 🔒" or "")
 	end
 end
 
@@ -47862,7 +47862,7 @@ PulseApplication.Trolly.televisionLyrics = {
 	{endsAt = 10.45, words = {{8.96, "Настоящий"}, {9.54, "тёмный"}, {10, "друн!"}}},
 	{endsAt = 13.7, words = {{12.78, "Это"}, {13.24, "я!"}}},
 	{who = "s", endsAt = 16.3, words = {{14.2, "Давай,"}, {14.9, "шо"}, {15.12, "нахуй!"}}},
-	{who = "s", endsAt = 18.4, words = {{17.98, "РќСѓ!"}}},
+	{who = "s", endsAt = 18.4, words = {{17.98, "Ну!"}}},
 	{who = "s", endsAt = 22.15, words = {{20.08, "Ты"}, {20.3, "на"}, {20.42, "кого,"}, {20.88, "сука,"}, {21.06, "хлеб"}, {21.3, "крошишь,"}, {21.88, "нахуй!"}}},
 	{who = "s", endsAt = 23.24, words = {{22.2, "Ты"}, {22.3, "чмо"}, {22.48, "ёбаное!"}}},
 	{who = "s", endsAt = 25.2, words = {{24.3, "Бля,"}, {24.62, "да"}, {24.72, "ебать!"}}},
@@ -51325,11 +51325,11 @@ PulseApplication.Trolly.cutscene = {
 		{who = "t", endsAt = 8.3, words = {{5.98, "твой"}, {6.34, "ебанутый", true}, {7.5, "друг."}}},
 		{who = "m", endsAt = 9.5, words = {{8.38, "Пиздец,", true}, {9.14, "блять.", true}}},
 		{who = "t", endsAt = 12.42, words = {{9.6, "Ответ"}, {10, "на"}, {10.34, "любой"}, {10.98, "вопрос"}, {11.62, "я"}, {11.98, "дам."}}},
-		{who = "m", endsAt = 13.55, words = {{12.46, "РќРёС…СѓСЏ.", true}}},
+		{who = "m", endsAt = 13.55, words = {{12.46, "Нихуя.", true}}},
 		{who = "t", endsAt = 15.9, words = {{13.68, "Задавай"}, {14.56, "скорее."}}},
 		{who = "m", endsAt = 17.55, words = {{16.12, "Окей..."}}},
 		{who = "m", endsAt = 19.95, words = {{17.7, "Где"}, {18.04, "столица"}, {18.68, "Франции?"}}},
-		{who = "t", endsAt = 22.2, wobble = true, words = {{20.2, "РЈРё-"}, {20.88, "РІРё-"}, {21.12, "РІРё-"}, {21.5, "РІРё..."}}},
+		{who = "t", endsAt = 22.2, wobble = true, words = {{20.2, "Уи-"}, {20.88, "ви-"}, {21.12, "ви-"}, {21.5, "ви..."}}},
 		{who = "t", endsAt = 23.95, words = {{22.28, "Нахуй", true}, {22.86, "иди.", true}}},
 	},
 	shots = {{0, "wide"}, {1.3, "tOTS"}, {5.9, "tClose"}, {8.33, "mClose", 0.16},
@@ -52126,7 +52126,7 @@ function PulseApplication.Trolly.open(state)
 		PulseApplication.Trolly.create(state, "UIListLayout", {SortOrder = environment.Enum.SortOrder.LayoutOrder,
 			Padding = environment.UDim.new(0, 10), VerticalAlignment = environment.Enum.VerticalAlignment.Bottom}, left)
 		PulseApplication.Trolly.create(state, "TextLabel", {Name = "Name", Size = environment.UDim2.new(1, 0, 0, 38),
-			BackgroundTransparency = 1, Text = "Trolly    рџЋѓ " .. context.translation.tr("GUIDE") .. "  В·  PULSE HUB",
+			BackgroundTransparency = 1, Text = "Trolly    🎃 " .. context.translation.tr("GUIDE") .. "  ·  PULSE HUB",
 			TextColor3 = environment.Color3.new(1, 1, 1), TextSize = 30, Font = environment.Enum.Font.GothamBold,
 			TextXAlignment = environment.Enum.TextXAlignment.Left, LayoutOrder = 1}, left)
 		PulseApplication.Trolly.create(state, "Frame", {Name = "Line", Size = environment.UDim2.fromOffset(72, 3),
@@ -52242,7 +52242,7 @@ function PulseApplication.Trolly.hudStep(state)
 	if state.tag.Visible then
 		state.tag.Position = environment.UDim2.fromOffset(math.floor(point.X + 0.5), math.floor(point.Y + 0.5))
 		state.tagScale.Scale = math.clamp(16 / math.max(distance, 1), 0.7, 1.15) * hudScale
-		state.tagSubtitle.Text = "рџЋѓ " .. context.translation.tr("GUIDE") .. "  В·  PULSE HUB"
+		state.tagSubtitle.Text = "🎃 " .. context.translation.tr("GUIDE") .. "  ·  PULSE HUB"
 		local playerRoot = PulseApplication.Trolly.playerRoot(state)
 		state.bubble.Visible = not state.dance and playerRoot ~= nil and (playerRoot.Position - state.root.Position).Magnitude < 20
 		state.bubble.Position = environment.UDim2.new(0.5, 0, 1, math.floor(-48 + math.sin(now * 2.6) * 3 + 0.5))
@@ -52552,7 +52552,7 @@ function PulseApplication.installMenu(context)
 		Default = window.State.get("keybindList", window.IsTouch == true) == true,
 		Callback = function(value) pcall(window.SetKeybindList, window, value) end})
 	section:Dropdown({Text = "Language", NoSave = true, Default = settings.ui.lang or "en",
-		Options = {{code = "en", label = "English"}, {code = "ru", label = "Р СѓСЃСЃРєРёР№"}}, Callback = function(language)
+		Options = {{code = "en", label = "English"}, {code = "ru", label = "Русский"}}, Callback = function(language)
 			settings.ui.lang = language
 			translation.setLang(language)
 			for _, callback in ipairs(globals.__pulseNovaLangHooks or {}) do pcall(callback) end
